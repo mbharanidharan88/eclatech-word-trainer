@@ -1,0 +1,33 @@
+# Wake word: "Hey Fauna"  (birds-clock — primary assistant wake word)
+slug: hey-fauna
+
+# Phrases handed verbatim to Piper for synthetic positive samples. Each sample
+# picks one at random. Piper speaks these literally, so spell phonetically.
+sample_texts:
+  - "hey fauna"
+
+# Piper voices to round-robin for acoustic diversity. Names match the files in
+# piper-voices/<name>.onnx (and the HF rhasspy/piper-voices layout).
+voices:
+  - en_US-lessac-medium
+  - en_US-amy-medium
+  - en_US-ryan-medium
+  - en_GB-alan-medium
+  - en_GB-alba-medium
+
+num_samples: 1000
+
+# Google Drive checkpoint dir — survives Colab disconnects, resumed via
+# --restore_checkpoint 1.
+train_dir: "/content/drive/MyDrive/wakeword-training/hey-fauna/trained_models/wakeword"
+
+# Probability cutoff — fill in from the test metrics printed after training.
+suggested_cutoff: 0.82
+
+notes: >
+  First model, trained 2026-08-25 via Google Colab (original Drive path was
+  /content/drive/MyDrive/birds-clock-wakeword/). 0% false-rejection on the
+  labeled test set down to cutoff 0.82. Ambient false-positive rate was never
+  measured — see docs/TRAINING_HISTORY.md bug #5. The .tflite was downloaded to
+  ~/Downloads/stream_state_internal_quant.tflite on the training Mac and is not
+  yet committed into a consuming repo.

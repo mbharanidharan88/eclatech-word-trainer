@@ -1,0 +1,25 @@
+# Downloaded Piper TTS voice models (~60MB each, re-downloadable from
+# huggingface.co/rhasspy/piper-voices — names are in words/*.yaml)
+piper-voices/
+voices/
+
+# Generated / downloaded training data and outputs
+generated_samples/
+generated_augmented_features/
+negative_datasets/
+mit_rirs/
+fma_16k/
+audioset_16k/
+trained_models/
+training_parameters.yaml
+*.tflite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+samples/*/

@@ -1,0 +1,37 @@
+# Wake word: "Thirukkural"  (birds-clock — voice shortcut to the Thirukkural screen)
+slug: thirukkural
+
+# Piper speaks these literally and the bundled voices are English, so give it
+# several phonetic spellings — each positive sample picks one at random. If you
+# add a Tamil voice below, also add the native spelling "திருக்குறள்".
+sample_texts:
+  - "thirukkural"
+  - "thiru kural"
+  - "thirukural"
+  - "thi ru ku ral"
+
+# English voices approximate it; adding a Tamil Piper voice (e.g. ta_IN-*, if
+# one exists on rhasspy/piper-voices) gives far more realistic positives for
+# how users will actually say it. Mixed EN+TA positives is ideal.
+voices:
+  - en_US-lessac-medium
+  - en_US-amy-medium
+  - en_US-ryan-medium
+  - en_GB-alan-medium
+  - en_GB-alba-medium
+
+# Single word, no "Hey" prefix → more false triggers than a 2-word phrase, so
+# train on more positives and expect to push the cutoff higher.
+num_samples: 1500
+
+train_dir: "/content/drive/MyDrive/wakeword-training/thirukkural/trained_models/wakeword"
+
+# Fill in from the test metrics printed after training.
+suggested_cutoff: null
+
+notes: >
+  A single ~4-syllable Tamil word (thi-ru-ku-ral). microWakeWord works best on
+  3+ syllable phrases, so this is near the lower bound — budget time for cutoff
+  tuning and, ideally, real recorded samples mixed into generated_samples/
+  before the augmentation step. Consumed by birds-clock to open the Thirukkural
+  detail screen by voice.
